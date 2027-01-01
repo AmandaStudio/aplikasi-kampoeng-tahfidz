@@ -4,12 +4,15 @@
     <script src="https://jsdelivr.net"></script>
     <script>
       (function () {
-        const SUPABASE_URL = 'https://supabase.co';
+        // Pastikan SDK berhasil dimuat agar halaman tidak macet saat offline/lambat
+        if (!window.supabase) return;
+
+        const SUPABASE_URL = 'https://' + 'duldaintfjcwujvybdkp.supabase.co';
         const SUPABASE_KEY = 'sb_publishable_5PVUPdVK4I4TGG2skreL_g_9K9enU7z';
         const STORAGE_KEY = 'ktc_portal_data_v3';
         const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-        // 1. Kirim otomatis ke Supabase setiap kali Ustadz menyimpan perubahan
+        // 1. Kirim ke Supabase di latar belakang saat Ustadz menyimpan data
         const originalSetItem = localStorage.setItem.bind(localStorage);
         localStorage.setItem = function (key, value) {
           originalSetItem(key, value);
@@ -19,48 +22,49 @@
               db.from('portal_state')
                 .upsert({ id: 'main', payload: parsed, updated_at: new Date().toISOString() })
                 .then(({ error }) => {
-                  if (error) console.error('Gagal sync ke Supabase:', error.message);
+                  if (error) console.warn('Sync Supabase tertunda:', error.message);
                 });
             } catch (e) {}
           }
         };
 
-        // 2. Tarik data terbaru dari Supabase saat aplikasi baru dibuka
-        async function tarikDataAwal() {
-          const { data, error } = await db
-            .from('portal_state')
-            .select('payload')
-            .eq('id', 'main')
-            .maybeSingle();
+        // 2. Jalankan sinkronisasi SETELAH halaman tampil penuh (tidak bikin loading lama)
+        window.addEventListener('load', async function () {
+          try {
+            const { data, error } = await db
+              .from('portal_state')
+              .select('payload')
+              .eq('id', 'main')
+              .maybeSingle();
 
-          if (!error && data && data.payload && Object.keys(data.payload).length > 0) {
-            const remoteStr = JSON.stringify(data.payload);
-            const localStr = localStorage.getItem(STORAGE_KEY);
-            if (remoteStr !== localStr) {
-              originalSetItem(STORAGE_KEY, remoteStr);
-              window.location.reload();
-            }
-          }
-        }
-        tarikDataAwal();
-
-        // 3. Terima update REAL-TIME di HP Wali Santri saat Ustadz menyimpan rapor
-        db.channel('sync-portal-ktc')
-          .on(
-            'postgres_changes',
-            { event: '*', schema: 'public', table: 'portal_state', filter: 'id=eq.main' },
-            (payload) => {
-              if (payload.new && payload.new.payload) {
-                const remoteStr = JSON.stringify(payload.new.payload);
-                const localStr = localStorage.getItem(STORAGE_KEY);
-                if (remoteStr !== localStr) {
-                  originalSetItem(STORAGE_KEY, remoteStr);
-                  window.location.reload();
-                }
+            if (!error && data && data.payload && Object.keys(data.payload).length > 0) {
+              const remoteStr = JSON.stringify(data.payload);
+              const localStr = localStorage.getItem(STORAGE_KEY);
+              if (remoteStr !== localStr) {
+                originalSetItem(STORAGE_KEY, remoteStr);
+                window.location.reload();
               }
             }
-          )
-          .subscribe();
+          } catch (err) {}
+
+          // 3. Pantau perubahan REAL-TIME
+          db.channel('sync-portal-ktc')
+            .on(
+              'postgres_changes',
+              { event: '*', schema: 'public', table: 'portal_state', filter: 'id=eq.main' },
+              (payload) => {
+                if (payload.new && payload.new.payload) {
+                  const remoteStr = JSON.stringify(payload.new.payload);
+                  const localStr = localStorage.getItem(STORAGE_KEY);
+                  if (remoteStr !== localStr) {
+                    originalSetItem(STORAGE_KEY, remoteStr);
+                    window.location.reload();
+                  }
+                }
+              }
+            )
+            .subscribe();
+        });
       })();
     </script>
 
