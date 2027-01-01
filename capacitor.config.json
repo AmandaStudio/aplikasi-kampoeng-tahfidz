@@ -1,0 +1,9 @@
+{
+  "appId": "id.web.amandastore.kampoengtahfidz",
+  "appName": "Kampoeng Tahfidz",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "android": {
+    "allowMixedContent": true
+  }
+}
