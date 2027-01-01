@@ -1,0 +1,104 @@
+name: Build Signed AAB - Kampoeng Tahfidz
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-aab:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup Java JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Add Android platform
+        run: npx cap add android
+
+      - name: Configure Permissions & Portrait Orientation
+        run: |
+          MANIFEST="android/app/src/main/AndroidManifest.xml"
+          sed -i 's/<application/    <uses-permission android:name="android.permission.CAMERA" \/>\n    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" \/>\n    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29" \/>\n    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" \/>\n    <application/' "$MANIFEST"
+          sed -i 's/android:name=".MainActivity"/android:name=".MainActivity" android:screenOrientation="portrait"/' "$MANIFEST"
+
+      - name: Generate Icons & Splash Screens
+        run: |
+          if [ -f "icon.png" ] && [ -f "splash.png" ]; then
+            npx capacitor-assets generate --android
+          else
+            echo "icon.png atau splash.png tidak ditemukan, menggunakan default."
+          fi
+
+      - name: Sync Capacitor
+        run: npx cap sync android
+
+      - name: Generate or Decode Keystore
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          mkdir -p keystore-output
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 --decode > android/app/release.keystore
+            echo "STORE_PASS=$KEYSTORE_PASSWORD" >> $GITHUB_ENV
+            echo "ALIAS_NAME=$KEY_ALIAS" >> $GITHUB_ENV
+            echo "ALIAS_PASS=$KEY_PASSWORD" >> $GITHUB_ENV
+          else
+            echo "Membuat keystore baru untuk Kampoeng Tahfidz..."
+            PASS="KampoengTahfidz2027!"
+            ALIAS="kampoengtahfidzkey"
+            keytool -genkeypair -v \
+              -keystore android/app/release.keystore \
+              -alias "$ALIAS" \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -storepass "$PASS" -keypass "$PASS" \
+              -dname "CN=Kampoeng Tahfidz, OU=Education, O=Kampoeng Tahfidz Cilik, L=Bekasi, S=Jawa Barat, C=ID"
+            
+            cp android/app/release.keystore keystore-output/release.keystore
+            base64 -w 0 android/app/release.keystore > keystore-output/KEYSTORE_BASE64.txt
+            printf "KEYSTORE_PASSWORD=%s\nKEY_ALIAS=%s\nKEY_PASSWORD=%s\n" "$PASS" "$ALIAS" "$PASS" > keystore-output/keystore-info.txt
+            
+            echo "STORE_PASS=$PASS" >> $GITHUB_ENV
+            echo "ALIAS_NAME=$ALIAS" >> $GITHUB_ENV
+            echo "ALIAS_PASS=$PASS" >> $GITHUB_ENV
+          fi
+
+      - name: Build Signed AAB (bundleRelease)
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew bundleRelease \
+            -Pandroid.injected.signing.store.file=$(pwd)/app/release.keystore \
+            -Pandroid.injected.signing.store.password="$STORE_PASS" \
+            -Pandroid.injected.signing.key.alias="$ALIAS_NAME" \
+            -Pandroid.injected.signing.key.password="$ALIAS_PASS"
+
+      - name: Upload AAB Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: kampoeng-tahfidz-release-aab
+          path: android/app/build/outputs/bundle/release/app-release.aab
+
+      - name: Upload Keystore Backup (WAJIB SIMPAN)
+        if: env.KEYSTORE_BASE64 == ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: WAJIB-SIMPAN-keystore-kampoeng-tahfidz
+          path: keystore-output/
