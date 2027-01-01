@@ -1,12 +1,69 @@
 <!doctype html>
 <html lang="id">
   <head>
-<script src="https://jsdelivr.net"></script>
-<script>
-  const SUPABASE_URL = 'https://duldaintfjcwujvybdkp.supabase.co/rest/v1/';
-  const SUPABASE_KEY = 'sb_publishable_5PVUPdVK4I4TGG2skreL_g_9K9enU7z';
-  const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-</script>
+    <script src="https://jsdelivr.net"></script>
+    <script>
+      (function () {
+        const SUPABASE_URL = 'https://supabase.co';
+        const SUPABASE_KEY = 'sb_publishable_5PVUPdVK4I4TGG2skreL_g_9K9enU7z';
+        const STORAGE_KEY = 'ktc_portal_data_v3';
+        const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+        // 1. Kirim otomatis ke Supabase setiap kali Ustadz menyimpan perubahan
+        const originalSetItem = localStorage.setItem.bind(localStorage);
+        localStorage.setItem = function (key, value) {
+          originalSetItem(key, value);
+          if (key === STORAGE_KEY) {
+            try {
+              const parsed = JSON.parse(value);
+              db.from('portal_state')
+                .upsert({ id: 'main', payload: parsed, updated_at: new Date().toISOString() })
+                .then(({ error }) => {
+                  if (error) console.error('Gagal sync ke Supabase:', error.message);
+                });
+            } catch (e) {}
+          }
+        };
+
+        // 2. Tarik data terbaru dari Supabase saat aplikasi baru dibuka
+        async function tarikDataAwal() {
+          const { data, error } = await db
+            .from('portal_state')
+            .select('payload')
+            .eq('id', 'main')
+            .maybeSingle();
+
+          if (!error && data && data.payload && Object.keys(data.payload).length > 0) {
+            const remoteStr = JSON.stringify(data.payload);
+            const localStr = localStorage.getItem(STORAGE_KEY);
+            if (remoteStr !== localStr) {
+              originalSetItem(STORAGE_KEY, remoteStr);
+              window.location.reload();
+            }
+          }
+        }
+        tarikDataAwal();
+
+        // 3. Terima update REAL-TIME di HP Wali Santri saat Ustadz menyimpan rapor
+        db.channel('sync-portal-ktc')
+          .on(
+            'postgres_changes',
+            { event: '*', schema: 'public', table: 'portal_state', filter: 'id=eq.main' },
+            (payload) => {
+              if (payload.new && payload.new.payload) {
+                const remoteStr = JSON.stringify(payload.new.payload);
+                const localStr = localStorage.getItem(STORAGE_KEY);
+                if (remoteStr !== localStr) {
+                  originalSetItem(STORAGE_KEY, remoteStr);
+                  window.location.reload();
+                }
+              }
+            }
+          )
+          .subscribe();
+      })();
+    </script>
+
 
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
