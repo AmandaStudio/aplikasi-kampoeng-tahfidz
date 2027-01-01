@@ -4171,5 +4171,109 @@ lucide-react/dist/esm/lucide-react.js:
    *)
 */
 </script>
+    <!-- 1. Library Supabase -->
+<script src="https://jsdelivr.net"></script>
+
+<script>
+  // 2. Konfigurasi Koneksi (Ganti dengan Project URL & Publishable Key Anda)
+  const SUPABASE_URL = 'https://PROJECT_ID_ANDA.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_5PVUPdVK4I4TGG2skreL_g_9K9en...';
+  const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  // =================================================================
+  // A. FUNGSI USTADZ SIMPAN / UPDATE RAPORT (ANTI DUPLIKAT)
+  // =================================================================
+  async function simpanRaportUstadz(event) {
+    if (event) event.preventDefault(); // Mencegah halaman reload saat submit form
+
+    // Ambil nilai dari input form Ustadz (sesuaikan ID dengan HTML Anda)
+    const nisSantri    = document.getElementById('input-nis').value.trim();
+    const semester     = document.getElementById('input-semester').value.trim();
+    const nilaiTahfidz = document.getElementById('input-tahfidz').value.trim();
+    const nilaiAkhlak  = document.getElementById('input-akhlak').value.trim();
+    const nilaiFiqih   = document.getElementById('input-fiqih').value.trim();
+    const catatan      = document.getElementById('input-catatan').value.trim();
+
+    if (!nisSantri || !semester) {
+      alert('NIS Santri dan Semester wajib diisi!');
+      return;
+    }
+
+    // Cek apakah raport santri untuk semester ini sudah ada di database
+    const { data: existing } = await db
+      .from('raport')
+      .select('id')
+      .eq('nis', nisSantri)
+      .eq('semester', semester)
+      .maybeSingle();
+
+    const payloadRaport = {
+      nis: nisSantri,
+      semester: semester,
+      tahfidz: nilaiTahfidz,
+      akhlak: nilaiAkhlak,
+      fiqih: nilaiFiqih,
+      catatan_ustadz: catatan,
+      updated_at: new Date().toISOString()
+    };
+
+    let error;
+    if (existing) {
+      // Jika sudah ada -> UPDATE data lama
+      const res = await db.from('raport').update(payloadRaport).eq('id', existing.id);
+      error = res.error;
+    } else {
+      // Jika belum ada -> INSERT data baru
+      const res = await db.from('raport').insert(payloadRaport);
+      error = res.error;
+    }
+
+    if (error) {
+      alert('Gagal menyimpan raport: ' + error.message);
+    } else {
+      alert('Berhasil! Raport tersimpan dan langsung tampil di aplikasi wali santri.');
+    }
+  }
+
+  // =================================================================
+  // B. FUNGSI TAMPIL REAL-TIME DI HALAMAN WALI SANTRI (ORANG TUA)
+  // =================================================================
+  async function aktifkanRaportRealtimeOrtu(nisSantri) {
+    // 1. Muat data raport terbaru saat orang tua pertama kali login
+    const { data } = await db
+      .from('raport')
+      .select('*')
+      .eq('nis', nisSantri)
+      .order('updated_at', { ascending: false })
+      .limit(1)
+      .maybeSingle();
+
+    if (data) renderTampilanRaportOrtu(data);
+
+    // 2. Pantau perubahan secara REAL-TIME jika ustadz menginput/mengubah nilai
+    db.channel('raport-santri-' + nisSantri)
+      .on(
+        'postgres_changes',
+        { event: '*', schema: 'public', table: 'raport', filter: `nis=eq.${nisSantri}` },
+        (payload) => {
+          if (payload.new) {
+            renderTampilanRaportOrtu(payload.new);
+          }
+        }
+      )
+      .subscribe();
+  }
+
+  // Fungsi untuk memasukkan data dari Supabase ke elemen HTML halaman Orang Tua
+  function renderTampilanRaportOrtu(raport) {
+    // Sesuaikan ID elemen tampilan di halaman Wali Santri Anda
+    if (document.getElementById('view-semester')) document.getElementById('view-semester').innerText = raport.semester || '-';
+    if (document.getElementById('view-tahfidz'))  document.getElementById('view-tahfidz').innerText  = raport.tahfidz || '-';
+    if (document.getElementById('view-akhlak'))   document.getElementById('view-akhlak').innerText   = raport.akhlak || '-';
+    if (document.getElementById('view-fiqih'))    document.getElementById('view-fiqih').innerText    = raport.fiqih || '-';
+    if (document.getElementById('view-catatan'))  document.getElementById('view-catatan').innerText  = raport.catatan_ustadz || '-';
+  }
+</script>
+
   </body>
 </html>
