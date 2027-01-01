@@ -4067,7 +4067,7 @@
   }
 }
 </style>
-  <script src="/_aistudio-iframe.js?v=b4dec409"></script></head>
+</head>
   <body class="bg-slate-50 text-slate-900 antialiased selection:bg-emerald-100 selection:text-emerald-900">
     <div id="root"></div>
     <script>(()=>{var i1=Object.create;var Rm=Object.defineProperty;var d1=Object.getOwnPropertyDescriptor;var f1=Object.getOwnPropertyNames;var c1=Object.getPrototypeOf,m1=Object.prototype.hasOwnProperty;var It=(a,e)=>()=>(e||a((e={exports:{}}).exports,e),e.exports);var p1=(a,e,t,l)=>{if(e&&typeof e=="object"||typeof e=="function")for(let n of f1(e))!m1.call(a,n)&&n!==t&&Rm(a,n,{get:()=>e[n],enumerable:!(l=d1(e,n))||l.enumerable});return a};var F=(a,e,t)=>(t=a!=null?i1(c1(a)):{},p1(e||!a||!a.__esModule?Rm(t,"default",{value:a,enumerable:!0}):t,a));var Gm=It(Ua=>{"use strict";function _i(a,e){var t=a.length;a.push(e);a:for(;0<t;){var l=t-1>>>1,n=a[l];if(0<Es(n,e))a[l]=e,a[t]=n,t=l;else break a}}function At(a){return a.length===0?null:a[0]}function qs(a){if(a.length===0)return null;var e=a[0],t=a.pop();if(t!==e){a[0]=t;a:for(var l=0,n=a.length,u=n>>>1;l<u;){var o=2*(l+1)-1,s=a[o],r=o+1,d=a[r];if(0>Es(s,t))r<n&&0>Es(d,s)?(a[l]=d,a[r]=t,l=r):(a[l]=s,a[o]=t,l=o);else if(r<n&&0>Es(d,t))a[l]=d,a[r]=t,l=r;else break a}}return e}function Es(a,e){var t=a.sortIndex-e.sortIndex;return t!==0?t:a.id-e.id}Ua.unstable_now=void 0;typeof performance=="object"&&typeof performance.now=="function"?(Om=performance,Ua.unstable_now=function(){return Om.now()}):(Pi=Date,Um=Pi.now(),Ua.unstable_now=function(){return Pi.now()-Um});var Om,Pi,Um,Jt=[],xl=[],g1=1,tt=null,ge=3,Fi=!1,uo=!1,oo=!1,ji=!1,qm=typeof setTimeout=="function"?setTimeout:null,Hm=typeof clearTimeout=="function"?clearTimeout:null,Em=typeof setImmediate<"u"?setImmediate:null;function Ps(a){for(var e=At(xl);e!==null;){if(e.callback===null)qs(xl);else if(e.startTime<=a)qs(xl),e.sortIndex=e.expirationTime,_i(Jt,e);else break;e=At(xl)}}function Gi(a){if(oo=!1,Ps(a),!uo)if(At(Jt)!==null)uo=!0,Jn||(Jn=!0,Zn());else{var e=At(xl);e!==null&&Vi(Gi,e.startTime-a)}}var Jn=!1,so=-1,_m=5,Fm=-1;function jm(){return ji?!0:!(Ua.unstable_now()-Fm<_m)}function qi(){if(ji=!1,Jn){var a=Ua.unstable_now();Fm=a;var e=!0;try{a:{uo=!1,oo&&(oo=!1,Hm(so),so=-1),Fi=!0;var t=ge;try{e:{for(Ps(a),tt=At(Jt);tt!==null&&!(tt.expirationTime>a&&jm());){var l=tt.callback;if(typeof l=="function"){tt.callback=null,ge=tt.priorityLevel;var n=l(tt.expirationTime<=a);if(a=Ua.unstable_now(),typeof n=="function"){tt.callback=n,Ps(a),e=!0;break e}tt===At(Jt)&&qs(Jt),Ps(a)}else qs(Jt);tt=At(Jt)}if(tt!==null)e=!0;else{var u=At(xl);u!==null&&Vi(Gi,u.startTime-a),e=!1}}break a}finally{tt=null,ge=t,Fi=!1}e=void 0}}finally{e?Zn():Jn=!1}}}var Zn;typeof Em=="function"?Zn=function(){Em(qi)}:typeof MessageChannel<"u"?(Hi=new MessageChannel,Pm=Hi.port2,Hi.port1.onmessage=qi,Zn=function(){Pm.postMessage(null)}):Zn=function(){qm(qi,0)};var Hi,Pm;function Vi(a,e){so=qm(function(){a(Ua.unstable_now())},e)}Ua.unstable_IdlePriority=5;Ua.unstable_ImmediatePriority=1;Ua.unstable_LowPriority=4;Ua.unstable_NormalPriority=3;Ua.unstable_Profiling=null;Ua.unstable_UserBlockingPriority=2;Ua.unstable_cancelCallback=function(a){a.callback=null};Ua.unstable_forceFrameRate=function(a){0>a||125<a?console.error("forceFrameRate takes a positive int between 0 and 125, forcing frame rates higher than 125 fps is not supported"):_m=0<a?Math.floor(1e3/a):5};Ua.unstable_getCurrentPriorityLevel=function(){return ge};Ua.unstable_next=function(a){switch(ge){case 1:case 2:case 3:var e=3;break;default:e=ge}var t=ge;ge=e;try{return a()}finally{ge=t}};Ua.unstable_requestPaint=function(){ji=!0};Ua.unstable_runWithPriority=function(a,e){switch(a){case 1:case 2:case 3:case 4:case 5:break;default:a=3}var t=ge;ge=a;try{return e()}finally{ge=t}};Ua.unstable_scheduleCallback=function(a,e,t){var l=Ua.unstable_now();switch(typeof t=="object"&&t!==null?(t=t.delay,t=typeof t=="number"&&0<t?l+t:l):t=l,a){case 1:var n=-1;break;case 2:n=250;break;case 5:n=1073741823;break;case 4:n=1e4;break;default:n=5e3}return n=t+n,a={id:g1++,callback:e,priorityLevel:a,startTime:t,expirationTime:n,sortIndex:-1},t>l?(a.sortIndex=t,_i(xl,a),At(Jt)===null&&a===At(xl)&&(oo?(Hm(so),so=-1):oo=!0,Vi(Gi,t-l))):(a.sortIndex=n,_i(Jt,a),uo||Fi||(uo=!0,Jn||(Jn=!0,Zn()))),a};Ua.unstable_shouldYield=jm;Ua.unstable_wrapCallback=function(a){var e=ge;return function(){var t=ge;ge=e;try{return a.apply(this,arguments)}finally{ge=t}}}});var Km=It((uS,Vm)=>{"use strict";Vm.exports=Gm()});var up=It(ea=>{"use strict";var Yi=Symbol.for("react.transitional.element"),h1=Symbol.for("react.portal"),x1=Symbol.for("react.fragment"),b1=Symbol.for("react.strict_mode"),v1=Symbol.for("react.profiler"),y1=Symbol.for("react.consumer"),L1=Symbol.for("react.context"),S1=Symbol.for("react.forward_ref"),C1=Symbol.for("react.suspense"),k1=Symbol.for("react.memo"),Jm=Symbol.for("react.lazy"),w1=Symbol.for("react.activity"),N1=Symbol.for("react.view_transition"),Xm=Symbol.iterator;function I1(a){return a===null||typeof a!="object"?null:(a=Xm&&a[Xm]||a["@@iterator"],typeof a=="function"?a:null)}var Wm={isMounted:function(){return!1},enqueueForceUpdate:function(){},enqueueReplaceState:function(){},enqueueSetState:function(){}},$m=Object.assign,ap={};function $n(a,e,t){this.props=a,this.context=e,this.refs=ap,this.updater=t||Wm}$n.prototype.isReactComponent={};$n.prototype.setState=function(a,e){if(typeof a!="object"&&typeof a!="function"&&a!=null)throw Error("takes an object of state variables to update or a function which returns an object of state variables.");this.updater.enqueueSetState(this,a,e,"setState")};$n.prototype.forceUpdate=function(a){this.updater.enqueueForceUpdate(this,a,"forceUpdate")};function ep(){}ep.prototype=$n.prototype;function Qi(a,e,t){this.props=a,this.context=e,this.refs=ap,this.updater=t||Wm}var Zi=Qi.prototype=new ep;Zi.constructor=Qi;$m(Zi,$n.prototype);Zi.isPureReactComponent=!0;var Ym=Array.isArray;function Xi(){}var Ma={H:null,A:null,T:null,S:null},tp=Object.prototype.hasOwnProperty;function Ji(a,e,t){var l=t.ref;return{$$typeof:Yi,type:a,key:e,ref:l!==void 0?l:null,props:t}}function A1(a,e){return Ji(a.type,e,a.props)}function Wi(a){return typeof a=="object"&&a!==null&&a.$$typeof===Yi}function T1(a){var e={"=":"=0",":":"=2"};return"$"+a.replace(/[=:]/g,function(t){return e[t]})}var Qm=/\/+/g;function Ki(a,e){return typeof a=="object"&&a!==null&&a.key!=null?T1(""+a.key):e.toString(36)}function M1(a){switch(a.status){case"fulfilled":return a.value;case"rejected":throw a.reason;default:switch(typeof a.status=="string"?a.then(Xi,Xi):(a.status="pending",a.then(function(e){a.status==="pending"&&(a.status="fulfilled",a.value=e)},function(e){a.status==="pending"&&(a.status="rejected",a.reason=e)})),a.status){case"fulfilled":return a.value;case"rejected":throw a.reason}}throw a}function Wn(a,e,t,l,n){var u=typeof a;(u==="undefined"||u==="boolean")&&(a=null);var o=!1;if(a===null)o=!0;else switch(u){case"bigint":case"string":case"number":o=!0;break;case"object":switch(a.$$typeof){case Yi:case h1:o=!0;break;case Jm:return o=a._init,Wn(o(a._payload),e,t,l,n)}}if(o)return n=n(a),o=l===""?"."+Ki(a,0):l,Ym(n)?(t="",o!=null&&(t=o.replace(Qm,"$&/")+"/"),Wn(n,e,t,"",function(d){return d})):n!=null&&(Wi(n)&&(n=A1(n,t+(n.key==null||a&&a.key===n.key?"":(""+n.key).replace(Qm,"$&/")+"/")+o)),e.push(n)),1;o=0;var s=l===""?".":l+":";if(Ym(a))for(var r=0;r<a.length;r++)l=a[r],u=s+Ki(l,r),o+=Wn(l,e,t,u,n);else if(r=I1(a),typeof r=="function")for(a=r.call(a),r=0;!(l=a.next()).done;)l=l.value,u=s+Ki(l,r++),o+=Wn(l,e,t,u,n);else if(u==="object"){if(typeof a.then=="function")return Wn(M1(a),e,t,l,n);throw e=String(a),Error("Objects are not valid as a React child (found: "+(e==="[object Object]"?"object with keys {"+Object.keys(a).join(", ")+"}":e)+"). If you meant to render a collection of children, use an array instead.")}return o}function Hs(a,e,t){if(a==null)return a;var l=[],n=0;return Wn(a,l,"","",function(u){return e.call(t,u,n++)}),l}function D1(a){if(a._status===-1){var e=a._result,t=e();t.then(function(l){(a._status===0||a._status===-1)&&(a._status=1,a._result=l,t.status===void 0&&(t.status="fulfilled",t.value=l))},function(l){(a._status===0||a._status===-1)&&(a._status=2,a._result=l,t.status===void 0&&(t.status="rejected",t.reason=l))}),a._status===-1&&(a._status=0,a._result=t)}if(a._status===1)return a._result.default;throw a._result}var Zm=typeof reportError=="function"?reportError:function(a){if(typeof window=="object"&&typeof window.ErrorEvent=="function"){var e=new window.ErrorEvent("error",{bubbles:!0,cancelable:!0,message:typeof a=="object"&&a!==null&&typeof a.message=="string"?String(a.message):String(a),error:a});if(!window.dispatchEvent(e))return}else if(typeof process=="object"&&typeof process.emit=="function"){process.emit("uncaughtException",a);return}console.error(a)};function lp(a){var e=Ma.T,t={};t.types=e!==null?e.types:null,Ma.T=t;try{var l=a(),n=Ma.S;n!==null&&n(t,l),typeof l=="object"&&l!==null&&typeof l.then=="function"&&l.then(Xi,Zm)}catch(u){Zm(u)}finally{e!==null&&t.types!==null&&(e.types=t.types),Ma.T=e}}function np(a){var e=Ma.T;if(e!==null){var t=e.types;t===null?e.types=[a]:t.indexOf(a)===-1&&t.push(a)}else lp(np.bind(null,a))}var B1={map:Hs,forEach:function(a,e,t){Hs(a,function(){e.apply(this,arguments)},t)},count:function(a){var e=0;return Hs(a,function(){e++}),e},toArray:function(a){return Hs(a,function(e){return e})||[]},only:function(a){if(!Wi(a))throw Error("React.Children.only expected to receive a single React element child.");return a}};ea.Activity=w1;ea.Children=B1;ea.Component=$n;ea.Fragment=x1;ea.Profiler=v1;ea.PureComponent=Qi;ea.StrictMode=b1;ea.Suspense=C1;ea.ViewTransition=N1;ea.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE=Ma;ea.__COMPILER_RUNTIME={__proto__:null,c:function(a){return Ma.H.useMemoCache(a)}};ea.addTransitionType=np;ea.cache=function(a){return function(){return a.apply(null,arguments)}};ea.cacheSignal=function(){return null};ea.cloneElement=function(a,e,t){if(a==null)throw Error("The argument must be a React element, but you passed "+a+".");var l=$m({},a.props),n=a.key;if(e!=null)for(u in e.key!==void 0&&(n=""+e.key),e)!tp.call(e,u)||u==="key"||u==="__self"||u==="__source"||u==="ref"&&e.ref===void 0||(l[u]=e[u]);var u=arguments.length-2;if(u===1)l.children=t;else if(1<u){for(var o=Array(u),s=0;s<u;s++)o[s]=arguments[s+2];l.children=o}return Ji(a.type,n,l)};ea.createContext=function(a){return a={$$typeof:L1,_currentValue:a,_currentValue2:a,_threadCount:0,Provider:null,Consumer:null},a.Provider=a,a.Consumer={$$typeof:y1,_context:a},a};ea.createElement=function(a,e,t){var l,n={},u=null;if(e!=null)for(l in e.key!==void 0&&(u=""+e.key),e)tp.call(e,l)&&l!=="key"&&l!=="__self"&&l!=="__source"&&(n[l]=e[l]);var o=arguments.length-2;if(o===1)n.children=t;else if(1<o){for(var s=Array(o),r=0;r<o;r++)s[r]=arguments[r+2];n.children=s}if(a&&a.defaultProps)for(l in o=a.defaultProps,o)n[l]===void 0&&(n[l]=o[l]);return Ji(a,u,n)};ea.createRef=function(){return{current:null}};ea.forwardRef=function(a){return{$$typeof:S1,render:a}};ea.isValidElement=Wi;ea.lazy=function(a){return{$$typeof:Jm,_payload:{_status:-1,_result:a},_init:D1}};ea.memo=function(a,e){return{$$typeof:k1,type:a,compare:e===void 0?null:e}};ea.startTransition=lp;ea.unstable_useCacheRefresh=function(){return Ma.H.useCacheRefresh()};ea.use=function(a){return Ma.H.use(a)};ea.useActionState=function(a,e,t){return Ma.H.useActionState(a,e,t)};ea.useCallback=function(a,e){return Ma.H.useCallback(a,e)};ea.useContext=function(a){return Ma.H.useContext(a)};ea.useDebugValue=function(){};ea.useDeferredValue=function(a,e){return Ma.H.useDeferredValue(a,e)};ea.useEffect=function(a,e){return Ma.H.useEffect(a,e)};ea.useEffectEvent=function(a){return Ma.H.useEffectEvent(a)};ea.useId=function(){return Ma.H.useId()};ea.useImperativeHandle=function(a,e,t){return Ma.H.useImperativeHandle(a,e,t)};ea.useInsertionEffect=function(a,e){return Ma.H.useInsertionEffect(a,e)};ea.useLayoutEffect=function(a,e){return Ma.H.useLayoutEffect(a,e)};ea.useMemo=function(a,e){return Ma.H.useMemo(a,e)};ea.useOptimistic=function(a,e){return Ma.H.useOptimistic(a,e)};ea.useReducer=function(a,e,t){return Ma.H.useReducer(a,e,t)};ea.useRef=function(a){return Ma.H.useRef(a)};ea.useState=function(a){return Ma.H.useState(a)};ea.useSyncExternalStore=function(a,e,t){return Ma.H.useSyncExternalStore(a,e,t)};ea.useTransition=function(){return Ma.H.useTransition()};ea.version="19.3.1"});var Fa=It((sS,op)=>{"use strict";op.exports=up()});var ip=It(he=>{"use strict";var z1=Fa();function rp(a){var e="https://react.dev/errors/"+a;if(1<arguments.length){e+="?args[]="+encodeURIComponent(arguments[1]);for(var t=2;t<arguments.length;t++)e+="&args[]="+encodeURIComponent(arguments[t])}return"Minified React error #"+a+"; visit "+e+" for the full message or use the non-minified dev environment for full errors and additional helpful warnings."}function bl(){}var Se={d:{f:bl,r:function(){throw Error(rp(522))},D:bl,C:bl,L:bl,m:bl,X:bl,S:bl,M:bl},p:0,findDOMNode:null},R1=Symbol.for("react.portal"),O1=Symbol.for("react.recoverable"),sp=Symbol.for("react.optimistic_key");function U1(a,e,t){var l=3<arguments.length&&arguments[3]!==void 0?arguments[3]:null;return{$$typeof:R1,key:l==null?null:l===sp?sp:""+l,children:a,containerInfo:e,implementation:t}}var ro=z1.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE;function _s(a,e){if(a==="font")return"";if(typeof e=="string")return e==="use-credentials"?e:""}he.__DOM_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE=Se;he.browser=function(a){return{$$typeof:O1,_reason:a}};he.createPortal=function(a,e){var t=2<arguments.length&&arguments[2]!==void 0?arguments[2]:null;if(!e||e.nodeType!==1&&e.nodeType!==9&&e.nodeType!==11)throw Error(rp(299));return U1(a,e,null,t)};he.flushSync=function(a){var e=ro.T,t=Se.p;try{if(ro.T=null,Se.p=2,a)return a()}finally{ro.T=e,Se.p=t,Se.d.f()}};he.preconnect=function(a,e){typeof a=="string"&&(e?(e=e.crossOrigin,e=typeof e=="string"?e==="use-credentials"?e:"":void 0):e=null,Se.d.C(a,e))};he.prefetchDNS=function(a){typeof a=="string"&&Se.d.D(a)};he.preinit=function(a,e){if(typeof a=="string"&&e&&typeof e.as=="string"){var t=e.as,l=_s(t,e.crossOrigin),n=typeof e.integrity=="string"?e.integrity:void 0,u=typeof e.fetchPriority=="string"?e.fetchPriority:void 0;t==="style"?Se.d.S(a,typeof e.precedence=="string"?e.precedence:void 0,{crossOrigin:l,integrity:n,fetchPriority:u}):t==="script"&&Se.d.X(a,{crossOrigin:l,integrity:n,fetchPriority:u,nonce:typeof e.nonce=="string"?e.nonce:void 0})}};he.preinitModule=function(a,e){if(typeof a=="string")if(typeof e=="object"&&e!==null){if(e.as==null||e.as==="script"){var t=_s(e.as,e.crossOrigin);Se.d.M(a,{crossOrigin:t,integrity:typeof e.integrity=="string"?e.integrity:void 0,nonce:typeof e.nonce=="string"?e.nonce:void 0,fetchPriority:typeof e.fetchPriority=="string"?e.fetchPriority:void 0})}}else e==null&&Se.d.M(a)};he.preload=function(a,e){if(typeof a=="string"&&typeof e=="object"&&e!==null&&typeof e.as=="string"){var t=e.as,l=_s(t,e.crossOrigin);Se.d.L(a,t,{crossOrigin:l,integrity:typeof e.integrity=="string"?e.integrity:void 0,nonce:typeof e.nonce=="string"?e.nonce:void 0,type:typeof e.type=="string"?e.type:void 0,fetchPriority:typeof e.fetchPriority=="string"?e.fetchPriority:void 0,referrerPolicy:typeof e.referrerPolicy=="string"?e.referrerPolicy:void 0,imageSrcSet:typeof e.imageSrcSet=="string"?e.imageSrcSet:void 0,imageSizes:typeof e.imageSizes=="string"?e.imageSizes:void 0,media:typeof e.media=="string"?e.media:void 0})}};he.preloadModule=function(a,e){if(typeof a=="string")if(e){var t=_s(e.as,e.crossOrigin);Se.d.m(a,{as:typeof e.as=="string"&&e.as!=="script"?e.as:void 0,crossOrigin:t,integrity:typeof e.integrity=="string"?e.integrity:void 0,nonce:typeof e.nonce=="string"?e.nonce:void 0,fetchPriority:typeof e.fetchPriority=="string"?e.fetchPriority:void 0})}else Se.d.m(a)};he.requestFormReset=function(a){Se.d.r(a)};he.unstable_batchedUpdates=function(a,e){return a(e)};he.useFormState=function(a,e,t){return ro.H.useFormState(a,e,t)};he.useFormStatus=function(){return ro.H.useHostTransitionStatus()};he.version="19.3.1"});var cp=It((iS,fp)=>{"use strict";function dp(){if(!(typeof __REACT_DEVTOOLS_GLOBAL_HOOK__>"u"||typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.checkDCE!="function"))try{__REACT_DEVTOOLS_GLOBAL_HOOK__.checkDCE(dp)}catch(a){console.error(a)}}dp(),fp.exports=ip()});var Wx=It(Si=>{"use strict";var Wa=Km(),J0=Fa(),E1=cp();function A(a){var e="https://react.dev/errors/"+a;if(1<arguments.length){e+="?args[]="+encodeURIComponent(arguments[1]);for(var t=2;t<arguments.length;t++)e+="&args[]="+encodeURIComponent(arguments[t])}return"Minified React error #"+a+"; visit "+e+" for the full message or use the non-minified dev environment for full errors and additional helpful warnings."}function W0(a){return!(!a||a.nodeType!==1&&a.nodeType!==9&&a.nodeType!==11)}function Zo(a){for(var e=a,t=e;t&&!t.alternate;)e=t,(e.flags&4098)!==0&&(a=e.return),t=e.return;for(;e.return;)e=e.return;return e.tag===3?a:null}function $0(a){if(a.tag===13){var e=a.memoizedState;if(e===null&&(a=a.alternate,a!==null&&(e=a.memoizedState)),e!==null)return e.dehydrated}return null}function ag(a){if(a.tag===31){var e=a.memoizedState;if(e===null&&(a=a.alternate,a!==null&&(e=a.memoizedState)),e!==null)return e.dehydrated}return null}function mp(a){if(Zo(a)!==a)throw Error(A(188))}function P1(a){var e=a.alternate;if(!e){if(e=Zo(a),e===null)throw Error(A(188));return e!==a?null:a}for(var t=a,l=e;;){var n=t.return;if(n===null)break;var u=n.alternate;if(u===null){if(l=n.return,l!==null){t=l;continue}break}if(n.child===u.child){for(u=n.child;u;){if(u===t)return mp(n),a;if(u===l)return mp(n),e;u=u.sibling}throw Error(A(188))}if(t.return!==l.return)t=n,l=u;else{for(var o=!1,s=n.child;s;){if(s===t){o=!0,t=n,l=u;break}if(s===l){o=!0,l=n,t=u;break}s=s.sibling}if(!o){for(s=u.child;s;){if(s===t){o=!0,t=u,l=n;break}if(s===l){o=!0,l=u,t=n;break}s=s.sibling}if(!o)throw Error(A(189))}}if(t.alternate!==l)throw Error(A(190))}if(t.tag!==3)throw Error(A(188));return t.stateNode.current===t?a:e}function eg(a){var e=a.tag;if(e===5||e===26||e===27||e===6)return a;for(a=a.child;a!==null;){if(e=eg(a),e!==null)return e;a=a.sibling}return null}function ze(a,e,t,l,n,u){for(;a!==null;){if((a.tag===5||a.tag===27||a.tag===6)&&t(a,l,n,u)||(a.tag!==22||a.memoizedState===null)&&(e||a.tag!==5&&a.tag!==27)&&ze(a.child,e,t,l,n,u))return!0;a=a.sibling}return!1}function Mn(a){for(a=a.return;a!==null;){if(a.tag===3||a.tag===5||a.tag===27)return a;a=a.return}return null}function pp(a){var e=!1;for(a=a.return;a!==null&&(a.tag===4&&(e=!0),!(a.tag===3||a.tag===5||a.tag===27));)a=a.return;return e}function tg(a){var e=[null,null],t=Mn(a);return t===null||lg(e,a,t.child,{foundSelf:!1}),e}function lg(a,e,t,l){for(;t!==null;){if(t===e)l.foundSelf=!0;else if(t.tag===5||t.tag===27||t.tag===6){if(l.foundSelf)return a[1]=t,!0;a[0]=t}else if((t.tag!==22||t.memoizedState===null)&&lg(a,e,t.child,l))return!0;t=t.sibling}return!1}function Ja(a){switch(a.tag){case 5:case 27:case 6:return a.stateNode;case 3:return a.stateNode.containerInfo;default:throw Error(A(559))}}var ou=null,Md=null;function q1(a,e,t){return a===t?!0:a===e?(ou=a,!0):!1}function H1(a,e,t){return a===t?(Md=a,!1):a===e?(Md!==null&&(ou=a),!0):!1}function gp(a){if(a===null)return null;do a=a===null?null:a.return;while(a&&a.tag!==5&&a.tag!==27&&a.tag!==3);return a||null}function Dd(a,e,t){for(var l=0,n=a;n;n=t(n))l++;n=0;for(var u=e;u;u=t(u))n++;for(;0<l-n;)a=t(a),l--;for(;0<n-l;)e=t(e),n--;for(;l--;){if(a===e||e!==null&&a===e.alternate)return a;a=t(a),e=t(e)}return null}var Aa=Object.assign,_1=Symbol.for("react.element"),Fs=Symbol.for("react.transitional.element"),ho=Symbol.for("react.portal"),su=Symbol.for("react.fragment"),ng=Symbol.for("react.strict_mode"),Bd=Symbol.for("react.profiler"),ug=Symbol.for("react.consumer"),Rt=Symbol.for("react.context"),Ff=Symbol.for("react.forward_ref"),zd=Symbol.for("react.suspense"),Rd=Symbol.for("react.suspense_list"),jf=Symbol.for("react.memo"),Sl=Symbol.for("react.lazy");Symbol.for("react.scope");var Od=Symbol.for("react.activity"),F1=Symbol.for("react.legacy_hidden");Symbol.for("react.tracing_marker");var j1=Symbol.for("react.memo_cache_sentinel"),Ud=Symbol.for("react.view_transition"),G1=Symbol.for("react.recoverable"),hp=Symbol.iterator;function io(a){return a===null||typeof a!="object"?null:(a=hp&&a[hp]||a["@@iterator"],typeof a=="function"?a:null)}var V1=Symbol.for("react.client.reference");function Ed(a){if(a==null)return null;if(typeof a=="function")return a.$$typeof===V1?null:a.displayName||a.name||null;if(typeof a=="string")return a;switch(a){case su:return"Fragment";case Bd:return"Profiler";case ng:return"StrictMode";case zd:return"Suspense";case Rd:return"SuspenseList";case Od:return"Activity";case Ud:return"ViewTransition"}if(typeof a=="object")switch(a.$$typeof){case ho:return"Portal";case Rt:return a.displayName||"Context";case ug:return(a._context.displayName||"Context")+".Consumer";case Ff:var e=a.render;return a=a.displayName,a||(a=e.displayName||e.name||"",a=a!==""?"ForwardRef("+a+")":"ForwardRef"),a;case jf:return e=a.displayName||null,e!==null?e:Ed(a.type)||"Memo";case Sl:e=a._payload,a=a._init;try{return Ed(a(e))}catch{}}return null}var xo=Array.isArray,$=J0.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE,ba=E1.__DOM_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE,xn={pending:!1,data:null,method:null,action:null},Pd=[],ru=-1;function _t(a){return{current:a}}function se(a){0>ru||(a.current=Pd[ru],Pd[ru]=null,ru--)}function za(a,e){ru++,Pd[ru]=a.current,a.current=e}var Pt=_t(null),Ro=_t(null),Dl=_t(null),Ar=_t(null);function Tr(a,e){switch(za(Dl,e),za(Ro,a),za(Pt,null),e.nodeType){case 9:case 11:a=(a=e.documentElement)&&(a=a.namespaceURI)?M0(a):0;break;default:if(a=e.tagName,e=e.namespaceURI)e=M0(e),a=Ix(e,a);else switch(a){case"svg":a=1;break;case"math":a=2;break;default:a=0}}se(Pt),za(Pt,a)}function Au(){se(Pt),se(Ro),se(Dl)}function qd(a){var e=a.memoizedState;e!==null&&(Pu._currentValue=e.memoizedState,za(Ar,a)),e=Pt.current;var t=Ix(e,a.type);e!==t&&(za(Ro,a),za(Pt,t))}function Mr(a){Ro.current===a&&(se(Pt),se(Ro)),Ar.current===a&&(se(Ar),Pu._currentValue=xn)}var $i,xp;function yl(a){if($i===void 0)try{throw Error()}catch(t){var e=t.stack.trim().match(/\n( *(at )?)/);$i=e&&e[1]||"",xp=-1<t.stack.indexOf(`
@@ -4221,110 +4221,66 @@ lucide-react/dist/esm/lucide-react.js:
    * See the LICENSE file in the root directory of this source tree.
    *)
 */
-</script>
-    <!-- 1. Library Supabase -->
-<script src="https://jsdelivr.net"></script>
-
 <script>
-  // 2. Konfigurasi Koneksi (Ganti dengan Project URL & Publishable Key Anda)
-  const SUPABASE_URL = 'https://PROJECT_ID_ANDA.supabase.co';
-  const SUPABASE_KEY = 'sb_publishable_5PVUPdVK4I4TGG2skreL_g_9K9en...';
-  const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
-  // =================================================================
-  // A. FUNGSI USTADZ SIMPAN / UPDATE RAPORT (ANTI DUPLIKAT)
-  // =================================================================
-  async function simpanRaportUstadz(event) {
-    if (event) event.preventDefault(); // Mencegah halaman reload saat submit form
-
-    // Ambil nilai dari input form Ustadz (sesuaikan ID dengan HTML Anda)
-    const nisSantri    = document.getElementById('input-nis').value.trim();
-    const semester     = document.getElementById('input-semester').value.trim();
-    const nilaiTahfidz = document.getElementById('input-tahfidz').value.trim();
-    const nilaiAkhlak  = document.getElementById('input-akhlak').value.trim();
-    const nilaiFiqih   = document.getElementById('input-fiqih').value.trim();
-    const catatan      = document.getElementById('input-catatan').value.trim();
-
-    if (!nisSantri || !semester) {
-      alert('NIS Santri dan Semester wajib diisi!');
-      return;
-    }
-
-    // Cek apakah raport santri untuk semester ini sudah ada di database
-    const { data: existing } = await db
-      .from('raport')
-      .select('id')
-      .eq('nis', nisSantri)
-      .eq('semester', semester)
-      .maybeSingle();
-
-    const payloadRaport = {
-      nis: nisSantri,
-      semester: semester,
-      tahfidz: nilaiTahfidz,
-      akhlak: nilaiAkhlak,
-      fiqih: nilaiFiqih,
-      catatan_ustadz: catatan,
-      updated_at: new Date().toISOString()
+  (function () {
+    const SUPABASE_URL = 'https://' + 'duldaintfjcwujvybdkp.supabase.co/rest/v1/portal_state';
+    const SUPABASE_KEY = 'sb_publishable_5PVUPdVK4I4TGG2skreL_g_9K9enU7z';
+    const STORAGE_KEY = 'ktc_portal_data_v3';
+    const HEADERS = {
+      'apikey': SUPABASE_KEY,
+      'Authorization': 'Bearer ' + SUPABASE_KEY,
+      'Content-Type': 'application/json',
+      'Prefer': 'resolution=merge-duplicates'
     };
 
-    let error;
-    if (existing) {
-      // Jika sudah ada -> UPDATE data lama
-      const res = await db.from('raport').update(payloadRaport).eq('id', existing.id);
-      error = res.error;
-    } else {
-      // Jika belum ada -> INSERT data baru
-      const res = await db.from('raport').insert(payloadRaport);
-      error = res.error;
-    }
+    let lastSyncedStr = localStorage.getItem(STORAGE_KEY) || '';
 
-    if (error) {
-      alert('Gagal menyimpan raport: ' + error.message);
-    } else {
-      alert('Berhasil! Raport tersimpan dan langsung tampil di aplikasi wali santri.');
-    }
-  }
+    // 1. Kirim otomatis ke Supabase saat Ustadz menyimpan data
+    const originalSetItem = localStorage.setItem.bind(localStorage);
+    localStorage.setItem = function (key, value) {
+      originalSetItem(key, value);
+      if (key === STORAGE_KEY && value !== lastSyncedStr) {
+        lastSyncedStr = value;
+        try {
+          fetch(SUPABASE_URL, {
+            method: 'POST',
+            headers: HEADERS,
+            body: JSON.stringify({
+              id: 'main',
+              payload: JSON.parse(value),
+              updated_at: new Date().toISOString()
+            })
+          }).catch(function () {});
+        } catch (e) {}
+      }
+    };
 
-  // =================================================================
-  // B. FUNGSI TAMPIL REAL-TIME DI HALAMAN WALI SANTRI (ORANG TUA)
-  // =================================================================
-  async function aktifkanRaportRealtimeOrtu(nisSantri) {
-    // 1. Muat data raport terbaru saat orang tua pertama kali login
-    const { data } = await db
-      .from('raport')
-      .select('*')
-      .eq('nis', nisSantri)
-      .order('updated_at', { ascending: false })
-      .limit(1)
-      .maybeSingle();
-
-    if (data) renderTampilanRaportOrtu(data);
-
-    // 2. Pantau perubahan secara REAL-TIME jika ustadz menginput/mengubah nilai
-    db.channel('raport-santri-' + nisSantri)
-      .on(
-        'postgres_changes',
-        { event: '*', schema: 'public', table: 'raport', filter: `nis=eq.${nisSantri}` },
-        (payload) => {
-          if (payload.new) {
-            renderTampilanRaportOrtu(payload.new);
+    // 2. Tarik data terbaru dari Supabase tanpa memblokir tampilan awal
+    async function cekUpdateSupabase() {
+      try {
+        const res = await fetch(SUPABASE_URL + '?id=eq.main&select=payload', {
+          headers: {
+            'apikey': SUPABASE_KEY,
+            'Authorization': 'Bearer ' + SUPABASE_KEY
+          },
+          cache: 'no-store'
+        });
+        if (!res.ok) return;
+        const rows = await res.json();
+        if (rows && rows[0] && rows[0].payload && Object.keys(rows[0].payload).length > 0) {
+          const remoteStr = JSON.stringify(rows[0].payload);
+          if (remoteStr !== lastSyncedStr) {
+            lastSyncedStr = remoteStr;
+            originalSetItem(STORAGE_KEY, remoteStr);
+            window.dispatchEvent(new StorageEvent('storage', { key: STORAGE_KEY, newValue: remoteStr }));
           }
         }
-      )
-      .subscribe();
-  }
+      } catch (e) {}
+    }
 
-  // Fungsi untuk memasukkan data dari Supabase ke elemen HTML halaman Orang Tua
-  function renderTampilanRaportOrtu(raport) {
-    // Sesuaikan ID elemen tampilan di halaman Wali Santri Anda
-    if (document.getElementById('view-semester')) document.getElementById('view-semester').innerText = raport.semester || '-';
-    if (document.getElementById('view-tahfidz'))  document.getElementById('view-tahfidz').innerText  = raport.tahfidz || '-';
-    if (document.getElementById('view-akhlak'))   document.getElementById('view-akhlak').innerText   = raport.akhlak || '-';
-    if (document.getElementById('view-fiqih'))    document.getElementById('view-fiqih').innerText    = raport.fiqih || '-';
-    if (document.getElementById('view-catatan'))  document.getElementById('view-catatan').innerText  = raport.catatan_ustadz || '-';
-  }
+    setTimeout(cekUpdateSupabase, 500);
+    setInterval(cekUpdateSupabase, 5000);
+  })();
 </script>
-
-  </body>
+</body>
 </html>
